@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: super-ai-messenger-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: VERIFY_TOKEN
+        generateValue: true
+      - key: GRAPH_API_VERSION
+        value: v27.0
